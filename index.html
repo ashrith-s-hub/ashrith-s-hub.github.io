@@ -137,6 +137,21 @@
   .card details ol{margin:8px 0 0;padding-left:18px;color:var(--muted)}
   .card details li{margin:4px 0}
   .card.hide{display:none}
+
+  .lib{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:960px){ .lib{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:640px){ .lib{grid-template-columns:1fr} }
+  .lib-col{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .lib-col h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+  .lib-col h3 em{font:600 13px var(--sans);font-style:normal;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:999px}
+  .lib-col ul{list-style:none;margin:0;padding:0}
+  .lib-col li{font-size:14px;color:var(--muted);padding:9px 0;border-top:1px solid var(--line)}
+  .lib-col li:first-child{border-top:0;padding-top:0}
+  .lib-col li b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:2px}
+  .pill.mini{font-size:10px;padding:1px 7px;margin:0 0 0 4px;vertical-align:2px}
+  .lib-note{background:var(--accent-soft);border-color:transparent}
+  .lib-note .rules li{color:var(--ink);padding-left:22px;position:relative}
+  .lib-note .rules li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
@@ -147,6 +162,7 @@
     <ul>
       <li><a href="#work">Case studies</a></li>
       <li><a href="#automations">Automations</a></li>
+      <li><a href="#skills">AI skills</a></li>
       <li><a href="#how">How I work</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -173,7 +189,7 @@
     <div class="stat"><b>9+</b><span>years in operations, systems and program delivery</span></div>
     <div class="stat"><b>~50K</b><span>cases a month routed by an AI classifier I led the Ops side of</span></div>
     <div class="stat"><b>~100</b><span>person Operations org served across 12 workstreams</span></div>
-    <div class="stat"><b>~35</b><span>staff in the weekly AI enablement forum I run</span></div>
+    <div class="stat"><b>39</b><span>custom AI skills written for Rippling AI and Claude</span></div>
     <div class="stat"><b>17</b><span>automations and AI skills I designed — 12 live, every one labelled with its real status</span></div>
   </div>
 </div>
@@ -534,12 +550,12 @@
         <span class="pill live">Live</span>
         <h4>Custom AI skills pack</h4>
         <div class="stack">Rippling AI · Claude skills</div>
-        <p>Repeated admin work: ticket creation and logging, project tracking and status reporting.</p>
+        <p>Repeated admin work: ticket creation and logging, project tracking, status reporting and leadership updates.</p>
         <details><summary>How it works</summary><ol>
           <li>A set of custom AI skills that run directly in Slack and team workflows.</li>
           <li>Includes a Jira skill for ticket creation, work logging and status updates.</li>
         </ol></details>
-        <div class="out">Recognised company-wide as an "RAI Champion"</div>
+        <div class="out">Recognised company-wide as an "RAI Champion" · <a href="#skills">see all 39 skills</a></div>
       </div>
 
       <div class="card" data-s="progress">
@@ -611,6 +627,100 @@
 
     </div>
     <p class="note" style="margin-top:16px">Also designed: a feedback-coverage report for AI agent procedures (latest run per case, de-duplicated coverage, drill-downs). It's paused because it's waiting on access to a required data catalogue.</p>
+  </div>
+</section>
+
+<!-- SKILLS LIBRARY -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>AI skills library</h2>
+      <p>39 custom AI skills I wrote for Rippling AI and Claude, grouped by the job they do. Most run on a schedule; the rest run when someone asks. Anything that writes to a shared surface shows a draft for approval first.</p>
+    </div>
+    <div class="lib">
+
+      <div class="lib-col">
+        <h3>AI agent governance <em>8</em></h3>
+        <ul>
+          <li><b>Agent procedure builder</b>Interviews the process owner, then drafts agent procedures that recommend rather than execute, avoid arithmetic and keep required fields minimal, so they clear the publish gate.</li>
+          <li><b>Agent lifecycle tracker</b>Creates the Jira epic, tasks and labels for each agent procedure, from pilot to production.</li>
+          <li><b>Human–agent handoff contract</b>Specifies what goes to the agent, what comes back, named failure modes, when control returns to people, and how an agent earns more autonomy. Re-validated on a set cadence.</li>
+          <li><b>AI initiatives tracker</b>Turns Slack threads, Jira comments, transcripts and dashboards into an executive-ready tracker with stage labels and metric guardrails.</li>
+          <li><b>Tracker-to-dashboard sync</b>Copies tracker rows into the dashboard feed; the executive tracker is read-only and never written to.</li>
+          <li><b>WBR AI and agent slides</b>Keeps the three AI slides in the weekly business review deck current: timeline, coverage and status.</li>
+          <li><b>AI sync logger</b>Turns the weekly leadership AI review and the Engineering AI syncs into a doc of record, a Jira log and Slack drafts, after a preview and approval.</li>
+          <li><b>Agent adherence report</b> <span class="pill des mini">Designed</span>Measures whether matched cases received case-level AI quality feedback, kept distinct from adoption or accuracy.</li>
+        </ul>
+      </div>
+
+      <div class="lib-col">
+        <h3>Escalation and SLA engines <em>8</em></h3>
+        <ul>
+          <li><b>Swarm owner escalator</b>Identifies the real responder on support swarms and escalates by business hours, aware of out-of-office and the org chart.</li>
+          <li><b>Process-query escalation checker</b>Priority-based SLAs (High 4–6h, Medium 6–12h, Low 12–24h) with polite in-thread escalation, and every action logged.</li>
+          <li><b>SLA proximity alerter</b>Buckets cases into Warning, Critical and Breached, dedupes them, and alerts the right channel.</li>
+          <li><b>Slack response-SLA monitor</b>Setup interview, dry-run scans, tracker rows and weekly review summaries for supervisors.</li>
+          <li><b>QA score acknowledgement checker</b>Staged L1–L4 nudges for low quality scores, replying in the original thread.</li>
+          <li><b>Compliance task acknowledgement checker</b>Escalates unacknowledged statutory-task notices L1→L4, driven by sheet state.</li>
+          <li><b>Vendor query bump</b>Routes the registration vendor's questions to the state owner, backup and supervisor every four hours.</li>
+          <li><b>Vendor knowledge assistant</b>One place for the vendor's process rules, contacts and escalation paths.</li>
+        </ul>
+      </div>
+
+      <div class="lib-col">
+        <h3>Intake, triage and ticketing <em>7</em></h3>
+        <ul>
+          <li><b>Intake-to-Jira automator</b>Turns a new intake post into a correctly fielded Jira ticket automatically, replacing a manual request each time.</li>
+          <li><b>Salesforce intake triage</b>Handles the request types the Slack workflow can't, and drafts replies in-thread for the owner.</li>
+          <li><b>Salesforce asks tracker</b>A twice-daily dashboard of Slack flags and change tickets, bucketed Deployed, In progress, Pending and Stale (30+ days).</li>
+          <li><b>SOQL query builder</b>Turns a plain-English question into a verified Salesforce query, checking every field against a reference.</li>
+          <li><b>Jira program co-pilot</b>Keeps a 380+ issue board clean and current, so every ticket reads like it was run by a strong TPM.</li>
+          <li><b>Weekly evidence-to-Jira sync</b>Scans Slack, calendar and transcripts, rebuilds the week's timeline, and proposes ticket updates.</li>
+          <li><b>Meeting transcript logger</b>Turns raw transcripts into structured Jira updates and Slack drafts, checking existing tickets first.</li>
+        </ul>
+      </div>
+
+      <div class="lib-col">
+        <h3>Reporting and leadership comms <em>7</em></h3>
+        <ul>
+          <li><b>Weekly Ops Pulse</b>A multi-part Slack thread covering all active work by workstream, ending with upcoming deliverables and an acknowledgement request.</li>
+          <li><b>WBR updater</b>Drafts the Systems section of the weekly business review from Jira, calendar and Slack, for review before anything is written.</li>
+          <li><b>All-hands slide updater</b>Researches and drafts the Wins, Learnings and Targets slide, with approval at every step.</li>
+          <li><b>Monthly focus updater</b>Gathers, drafts and pushes the month's key initiatives into the leadership focus doc.</li>
+          <li><b>Ops Radar</b>One sweep across every connected tool, returning a dashboard of what's on fire, what needs a reply and what's coasting.</li>
+          <li><b>Projects and capacity tracker</b>A live dashboard of capacity leakage by project, built from Jira contributor and estimate fields, with a weekly hygiene reminder.</li>
+          <li><b>Queue pulse check-ins</b>Source-faithful solve and touch counts posted into the daily thread on schedule.</li>
+        </ul>
+      </div>
+
+      <div class="lib-col">
+        <h3>People and team operations <em>9</em></h3>
+        <ul>
+          <li><b>Out-of-office command center</b>Pulls leave data, spots patterns, assesses coverage risk and reports to leadership.</li>
+          <li><b>Ops task calendar</b>Sheet as input → Confluence as source of truth → calendar → proactive owner notifications.</li>
+          <li><b>Project selection bot</b>Helps project owners staff open calls, and tells interested ICs whether they're ready and what to work on, using the published rulebook.</li>
+          <li><b>Project staffing eligibility assessor</b>A fair, documented eligibility check for one person and one project. Explicitly not a performance review.</li>
+          <li><b>Recognition nominator</b>Finds concrete recent work in Jira and Slack, checks eligibility, then drafts the nomination.</li>
+          <li><b>Monthly enablement feedback fill</b>Drafts and pushes the monthly enablement feedback section of the team tracker, mock first.</li>
+          <li><b>Incident manager</b>Documents incidents from Operations' side, Engineering-declared or Ops-declared, through to the post-mortem.</li>
+          <li><b>Ops FAQ builder</b>Mines a query channel, redacts personal data, dedupes and drafts FAQ batches for approval.</li>
+          <li><b>Refund follow-up</b>Sends first outreach and threaded follow-ups for pending refund tasks, tracked in a sheet.</li>
+        </ul>
+      </div>
+
+      <div class="lib-col lib-note">
+        <h3>Rules every skill follows</h3>
+        <ul class="rules">
+          <li>Preview first, write after approval, for anything shared</li>
+          <li>Read the source of truth at the start of every run; never cache the rules</li>
+          <li>Skip and say why, rather than guess</li>
+          <li>Never invent a number; missing data stays visibly missing</li>
+          <li>Dedupe before any post, ping or ticket</li>
+          <li>Respect out-of-office, the org chart and business calendars</li>
+        </ul>
+      </div>
+
+    </div>
   </div>
 </section>
 
