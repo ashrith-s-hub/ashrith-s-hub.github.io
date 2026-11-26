@@ -115,6 +115,28 @@
   footer h2{margin-bottom:10px}
   footer p{color:var(--muted);max-width:640px}
   .small{font-size:13px;color:var(--muted);margin-top:36px}
+
+  .pattern{background:var(--ink);color:var(--bg);border-radius:18px;padding:28px 30px;margin-bottom:26px}
+  .pattern h3{font-family:var(--serif);font-size:22px;margin:0 0 16px;font-weight:600}
+  .pattern-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 26px}
+  @media (max-width:820px){ .pattern-grid{grid-template-columns:1fr} }
+  .pattern-grid b{display:block;font-size:15px;margin-bottom:3px}
+  .pattern-grid span{font-size:14px;opacity:.75}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{font:500 14px var(--sans);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+  .chip em{font-style:normal;color:var(--muted);margin-left:4px}
+  .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .chip.on em{color:var(--bg);opacity:.7}
+  .pill{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+  .pill.live{background:#dcefe2;color:#1f6b3a}
+  .pill.prog{background:#fbeccd;color:#8a5a00}
+  .pill.des{background:#e6e3f5;color:#4b3f99}
+  @media (prefers-color-scheme: dark){ .pill.live{background:#1d3325;color:#8fd6a6} .pill.prog{background:#3a2e14;color:#f0c46a} .pill.des{background:#2a2640;color:#b7adf0} }
+  .card details{margin:2px 0 12px;font-size:14px}
+  .card summary{cursor:pointer;color:var(--accent);font-weight:500}
+  .card details ol{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+  .card details li{margin:4px 0}
+  .card.hide{display:none}
 </style>
 </head>
 <body>
@@ -152,7 +174,7 @@
     <div class="stat"><b>~50K</b><span>cases a month routed by an AI classifier I led the Ops side of</span></div>
     <div class="stat"><b>~100</b><span>person Operations org served across 12 workstreams</span></div>
     <div class="stat"><b>~35</b><span>staff in the weekly AI enablement forum I run</span></div>
-    <div class="stat"><b>380+</b><span>Jira issues in the Ops–Engineering intake system I built</span></div>
+    <div class="stat"><b>17</b><span>automations and AI skills I designed — 12 live, every one labelled with its real status</span></div>
   </div>
 </div>
 
@@ -334,65 +356,261 @@
 <section id="automations">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Automations and AI skills I built</h2>
-      <p>No-code and AI tools I designed and built myself, used day to day by the operations team.</p>
+      <h2>Automation case files</h2>
+      <p>AI skills and workflow automations I designed and built for a ~100-person operations team. Each one is labelled with its real delivery status. Nothing in design is presented as shipped.</p>
     </div>
-    <div class="grid">
-      <div class="card">
+
+    <div class="pattern">
+      <h3>The design pattern behind all of them</h3>
+      <div class="pattern-grid">
+        <div><b>Thin scheduler, reusable skill</b><span>A small scheduled task calls one reusable AI skill that holds the policy, so the logic can be reused and tested in one place.</span></div>
+        <div><b>Verify or skip</b><span>If a source is unavailable, the run skips and says so. Missing data is never treated as zero, and nothing is guessed.</span></div>
+        <div><b>Dedupe before acting</b><span>Every run rechecks eligibility, closure and duplicate state immediately before it posts, so no one gets double-pinged.</span></div>
+        <div><b>People-aware</b><span>Reads the live org chart, out-of-office list and holiday calendar before routing or escalating to anyone.</span></div>
+        <div><b>Dry run, then live</b><span>No-post dry runs are reconciled against the source before a workflow is switched on.</span></div>
+        <div><b>Human in the loop where it matters</b><span>Where automated posting isn't allowed or the stakes are high, the skill drafts and a person sends.</span></div>
+      </div>
+    </div>
+
+    <div class="filters" role="tablist">
+      <button class="chip on" data-f="all">All <em>17</em></button>
+      <button class="chip" data-f="live">Live <em>12</em></button>
+      <button class="chip" data-f="progress">Pilot / in progress <em>3</em></button>
+      <button class="chip" data-f="design">Designed <em>2</em></button>
+    </div>
+
+    <div class="grid" id="autogrid">
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
+        <h4>Support-swarm accountability and escalation</h4>
+        <div class="stack">AI skill · hourly scheduled workflow</div>
+        <p>Unanswered support requests needed a named owner and safe escalation, without chasing closed threads or pinging people who are away.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Picks up new requests by creation time; old backlog is excluded.</li>
+          <li>Reads the full thread and tells the requester, the router and the accountable responder apart. A group tag isn't treated as ownership.</li>
+          <li>Checks the out-of-office list and resolves the current escalation chain.</li>
+          <li>Counts only verified business hours, then escalates from the owner (4h) to the Director (8h).</li>
+          <li>Rechecks closure and duplicate state before taking exactly one action.</li>
+        </ol></details>
+        <div class="out">Runs hourly through the US-overlap shift on weekdays; validated with no-post dry runs before go-live</div>
+      </div>
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
+        <h4>QA score acknowledgement and staged escalation</h4>
+        <div class="stack">AI skill · daily orchestrator · tracker</div>
+        <p>Low quality-review scores could go unacknowledged. An earlier version had been paused, so I rebuilt it with safer acknowledgement handling.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Selects last week's below-threshold score posts.</li>
+          <li>Reads the tracker, org chart, routing overrides and out-of-office list.</li>
+          <li>Accepts only the scored person's own acknowledgement or reply as evidence.</li>
+          <li>Escalates one level a day (L1 Monday → L4 Thursday) with catch-up that never skips a level; Friday is report-only.</li>
+          <li>Replies in the original thread and updates the audit tracker.</li>
+        </ol></details>
+        <div class="out">Moved all logic into one reusable skill with stable dedupe IDs; running in live mode</div>
+      </div>
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
+        <h4>Source-faithful queue pulse reporting</h4>
+        <div class="stack">AI skill · scheduled thread replies</div>
+        <p>Leads posted solve counts into a daily thread several times an evening by hand, copying numbers from reports.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Pins each time slot to the correct operational workday, including the after-midnight slot.</li>
+          <li>Finds the matching dated report and copies every label and count exactly, reconciling against the displayed total.</li>
+          <li>Groups each person under their current workstream and checks the subtotals.</li>
+          <li>Suppresses duplicates (manual or automated) and posts one complete reply in the thread.</li>
+        </ol></details>
+        <div class="out">4 check-ins per workday; rollout replies reconciled against source reports</div>
+      </div>
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
+        <h4>Out-of-office visibility: workflow, calendar and live roster</h4>
+        <div class="stack">Slack workflow · calendar sync · Canvas</div>
+        <p>Leave notices flooded team channels, and nobody had one reliable view of who was out.</p>
+        <details><summary>How it works</summary><ol>
+          <li>The person going on leave gets a confirmation; their supervisor gets the details and a named buddy. Nothing goes to the channel.</li>
+          <li>A daily sync reads the out-of-office list as the single source of truth.</li>
+          <li>Creates or updates events on the team calendar, titled by name.</li>
+          <li>Refreshes a live roster on a Slack Canvas, quietly, with no notifications.</li>
+        </ol></details>
+        <div class="out">Daily sync published; ended channel noise for the team</div>
+      </div>
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
+        <h4>Vendor follow-up routing with a human-posting fallback</h4>
+        <div class="stack">AI skill · every 4 hours · DM digest</div>
+        <p>Questions from the state-registration vendor needed routing to the right state owner. Automated posting to the shared external channel wasn't permitted.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Reads new vendor threads from the last 24 hours, excluding ones already picked up, resolved or bumped.</li>
+          <li>Works out the state cautiously and resolves the owner, backup and supervisor.</li>
+          <li>Separates action requests from visibility updates and drafts an exact reply, without answering the vendor's substance.</li>
+          <li>DMs the operator the links and copy-ready replies; a person rechecks and posts.</li>
+        </ol></details>
+        <div class="out">Shipped a working fallback instead of claiming the platform restriction was solved</div>
+      </div>
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
+        <h4>Structured request intake</h4>
+        <div class="stack">Slack workflow · follow-up policy</div>
+        <p>Loose channel tags arrived without context or a clear owner, and follow-ups depended on memory.</p>
+        <details><summary>How it works</summary><ol>
+          <li>The form captures the ask, the requester, context and a named owner.</li>
+          <li>Posts a uniform request with respond, reopen and resolve controls.</li>
+          <li>Prompts for missing context or an accountable owner.</li>
+          <li>Next phase: timed follow-ups that stop on resolution, then migration to swarm handling.</li>
+        </ol></details>
+        <div class="out">Intake built, tested and live; automated follow-ups are the next phase</div>
+      </div>
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
         <h4>SLA auto-escalation system</h4>
         <div class="stack">AI skill · MCP gateway · scheduled runs</div>
-        <p>Tracks working-hours SLAs on process queries and posts warn and escalate messages to the right owner on a schedule.</p>
+        <p>Process queries breached SLA silently because nobody was watching the clock across time zones.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Tracks a working-hours SLA on each process query.</li>
+          <li>Runs on a schedule and posts warn and escalate messages to the right owner.</li>
+          <li>A separate alerter flags four queues three times a day at 60%, 80% and 100% of a five-day SLA.</li>
+        </ol></details>
         <div class="out">Handles 30–50 queries a day</div>
       </div>
-      <div class="card">
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
         <h4>Compliance task calendar</h4>
         <div class="stack">Workflow automation · Confluence</div>
-        <p>Automated owner reminders for statutory filing deadlines, with a monthly leadership check that flags missing or off-roster owners.</p>
+        <p>Statutory filing deadlines lived in people's heads and spreadsheets.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Sends automated owner reminders ahead of each statutory deadline, up to 8 weeks out.</li>
+          <li>Auto-refreshes a Confluence calendar.</li>
+          <li>Monthly leadership check flags missing owners or owners no longer on the roster.</li>
+        </ol></details>
         <div class="out">Owners confirm tasks; leadership reviews it monthly</div>
       </div>
-      <div class="card">
-        <h4>Out-of-office workflow redesign</h4>
-        <div class="stack">Slack Workflow Builder · Lists · Canvas</div>
-        <p>Ended channel noise: the person going on leave gets a confirmation, their supervisor gets details and a buddy, and queue management sees it automatically.</p>
-        <div class="out">Adopted across the team</div>
-      </div>
-      <div class="card">
-        <h4>SLA proximity alerter</h4>
-        <div class="stack">Scheduled automation</div>
-        <p>Alerts three times a day across four queues at 60%, 80% and 100% of a five-day SLA, so cases are picked up before they breach.</p>
-        <div class="out">Runs across 4 queues</div>
-      </div>
-      <div class="card">
-        <h4>DRI escalation ladder</h4>
-        <div class="stack">Workflow Studio · hourly</div>
-        <p>Escalates unanswered requests from the owner after 4 hours to a Director after 8, without anyone chasing by hand.</p>
-        <div class="out">Hourly, automatic</div>
-      </div>
-      <div class="card">
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
         <h4>Incident management framework</h4>
         <div class="stack">Intake workflow · tracker · AI skill</div>
-        <p>A standard intake, tracker and post-mortem template for operations incidents, with a dedicated incident bridge.</p>
+        <p>Operations incidents were handled ad hoc, with no common record or follow-up.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Standard intake workflow and a dedicated incident bridge.</li>
+          <li>Tracker plus a post-mortem template.</li>
+          <li>An AI skill that keeps the record current.</li>
+        </ol></details>
         <div class="out">Post-mortem index maintained</div>
       </div>
-      <div class="card">
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
         <h4>AI initiatives tracker</h4>
         <div class="stack">Sheets · auto-refresh</div>
-        <p>A single source of truth for every AI initiative, feeding the AI section of the weekly business review.</p>
+        <p>Leadership had no single view of every AI initiative and its status.</p>
+        <details><summary>How it works</summary><ol>
+          <li>One source of truth for all AI initiatives, with owners and stage.</li>
+          <li>Auto-refreshes and feeds the AI section of the weekly business review.</li>
+        </ol></details>
         <div class="out">Built at my Director's request</div>
       </div>
-      <div class="card">
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
         <h4>Idea board and peer recognition</h4>
         <div class="stack">Slack workflows · leaderboard</div>
-        <p>Idea intake with feasibility review by supervisors, plus a team kudos board — both launched on short notice.</p>
-        <div class="out">Thanked by the Director for both</div>
+        <p>Good ideas and good work both went unrecorded.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Idea intake with a feasibility review by supervisors and owners.</li>
+          <li>A team kudos board with a leaderboard.</li>
+        </ol></details>
+        <div class="out">Both launched on short notice; thanked by the Director</div>
       </div>
-      <div class="card">
+
+      <div class="card" data-s="live">
+        <span class="pill live">Live</span>
         <h4>Custom AI skills pack</h4>
         <div class="stack">Rippling AI · Claude skills</div>
-        <p>A set of custom AI skills run directly in team workflows, covering ticket management, project tracking and reporting.</p>
+        <p>Repeated admin work: ticket creation and logging, project tracking and status reporting.</p>
+        <details><summary>How it works</summary><ol>
+          <li>A set of custom AI skills that run directly in Slack and team workflows.</li>
+          <li>Includes a Jira skill for ticket creation, work logging and status updates.</li>
+        </ol></details>
         <div class="out">Recognised company-wide as an "RAI Champion"</div>
       </div>
+
+      <div class="card" data-s="progress">
+        <span class="pill prog">Piloting</span>
+        <h4>Combined touches-and-solves overnight check-ins</h4>
+        <div class="stack">AI skill · scheduled task · image reading</div>
+        <p>Overnight, teams merged two separate report images by hand to post one check-in.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Pins the slot to the previous evening's workday.</li>
+          <li>Reads both fresh report images and extracts exact labels, counts and totals.</li>
+          <li>Merges the full list of people; a missing value shows as a dash, never an invented zero.</li>
+          <li>Validates, then posts one combined reply in the thread.</li>
+        </ol></details>
+        <div class="out">Scheduled and verified on a live run; full unattended validation in progress</div>
+      </div>
+
+      <div class="card" data-s="progress">
+        <span class="pill prog">Prototype</span>
+        <h4>Registration delay ownership dashboard</h4>
+        <div class="stack">Apps Script · Google Sheets · CRM data</div>
+        <p>Who caused a registration delay was buried in case notes, so penalty-and-interest root causes were reported inconsistently.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Defines structured CRM milestones and ownership fields before any AI analysis.</li>
+          <li>Fills a tracker from reliable CRM inputs.</li>
+          <li>Separate views: delayed vs on-time and responsible party for leadership, plus task lookup with milestone and root-cause context.</li>
+        </ol></details>
+        <div class="out">Static and Apps Script prototypes built; waiting on final CRM source fields</div>
+      </div>
+
+      <div class="card" data-s="progress">
+        <span class="pill prog">Dry run</span>
+        <h4>Configurable Slack response-SLA monitoring</h4>
+        <div class="stack">Reusable AI skill · per-channel config</div>
+        <p>Supervisors couldn't measure response times to direct tags across channels and work calendars.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Keeps the classifier logic separate from per-channel configuration, so it can be reused.</li>
+          <li>Scans direct personal tags only, not group mentions.</li>
+          <li>Applies the business calendar, out-of-office and exceptions.</li>
+          <li>Classifies each tag as No breach, Breach, Pending, Excluded or Needs review, and writes an audit row.</li>
+        </ol></details>
+        <div class="out">Skill drafted; recurring runs gated on accepted dry-run results</div>
+      </div>
+
+      <div class="card" data-s="design">
+        <span class="pill des">Designed</span>
+        <h4>AI registration success and blocker dashboard</h4>
+        <div class="stack">Data contract · dashboard spec</div>
+        <p>"AI was used" was being confused with "AI completed the task", which hid fallbacks and blockers.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Tracks AI attempted, the latest AI outcome and final task completion as separate measures.</li>
+          <li>Keeps weekly cohorts intact, collapses identical duplicates and surfaces conflicts.</li>
+          <li>Shows success by state and tax type, route comparisons and blocker drill-downs.</li>
+        </ol></details>
+        <div class="out">Source contract and requirements written; build not started</div>
+      </div>
+
+      <div class="card" data-s="design">
+        <span class="pill des">Designed</span>
+        <h4>One-click case preparation (human-reviewed)</h4>
+        <div class="stack">Feasibility concept · CRM</div>
+        <p>Agents rebuilt contact, implementation and duplicate-request context by hand before opening every CRM case.</p>
+        <details><summary>How it works</summary><ol>
+          <li>Validates the company identifier, then shows timestamped contact, duplicate and implementation cards.</li>
+          <li>Warns clearly when any check fails.</li>
+          <li>Opens a prefilled case form; the agent reviews and saves. No case is ever created silently.</li>
+        </ol></details>
+        <div class="out">Phased concept submitted; integrations not yet approved</div>
+      </div>
+
     </div>
+    <p class="note" style="margin-top:16px">Also designed: a feedback-coverage report for AI agent procedures (latest run per case, de-duplicated coverage, drill-downs). It's paused because it's waiting on access to a required data catalogue.</p>
   </div>
 </section>
 
@@ -497,5 +715,11 @@
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+  document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');
+  var f=c.dataset.f;document.querySelectorAll('#autogrid .card').forEach(function(k){k.classList.toggle('hide',f!=='all'&&k.dataset.s!==f)});
+});});
+</script>
 </body>
 </html>
