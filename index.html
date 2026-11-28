@@ -152,6 +152,36 @@
   .lib-note{background:var(--accent-soft);border-color:transparent}
   .lib-note .rules li{color:var(--ink);padding-left:22px;position:relative}
   .lib-note .rules li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+  .featured-wrap{padding-top:56px}
+  .feat{background:var(--ink);color:var(--bg);border-radius:22px;padding:40px;position:relative;overflow:hidden}
+  .feat::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--warm) 45%,transparent),transparent 70%);pointer-events:none}
+  @media (max-width:720px){ .feat{padding:26px} }
+  .feat-badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--warm);color:#fff;padding:5px 12px;border-radius:999px}
+  .feat h2{font-family:var(--serif);font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:16px 0 12px;max-width:820px}
+  .feat-lede{font-size:17px;opacity:.82;max-width:820px;margin:0}
+  .flow{display:flex;align-items:stretch;gap:8px;margin:30px 0 10px;flex-wrap:wrap}
+  .flow .node{flex:1 1 140px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:12px;padding:12px 14px}
+  .flow .node b{display:block;font-size:14px}
+  .flow .node span{font-size:12px;opacity:.7}
+  .flow .node.hl{background:var(--warm);border-color:var(--warm);color:#fff}
+  .flow .node.hl span{opacity:.9}
+  .flow .arrow{align-self:center;opacity:.5;font-size:18px}
+  @media (max-width:820px){ .flow .arrow{display:none} }
+  .flow-sub{font-size:13px;opacity:.65}
+  .feat-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:28px 0;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent);border-bottom:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
+  .feat-stats div{padding:20px 16px;border-right:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
+  .feat-stats div:last-child{border-right:0}
+  .feat-stats b{display:block;font-family:var(--serif);font-size:30px;line-height:1.1}
+  .feat-stats span{font-size:13px;opacity:.7}
+  @media (max-width:720px){ .feat-stats{grid-template-columns:repeat(2,1fr)} .feat-stats div:nth-child(2n){border-right:0} }
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  @media (max-width:900px){ .feat-grid{grid-template-columns:1fr} }
+  .feat-grid h3{font-family:var(--serif);font-size:19px;margin:0 0 10px}
+  .feat-grid ul{margin:0;padding-left:18px}
+  .feat-grid li{font-size:14px;opacity:.85;margin:7px 0}
+  .feat-grid li b{opacity:1}
+  .feat-foot{margin-top:26px;font-size:12px;opacity:.55}
 </style>
 </head>
 <body>
@@ -160,6 +190,7 @@
   <div class="wrap">
     <a class="brand" href="#top">Ashrith S</a>
     <ul>
+      <li><a href="#featured">Latest</a></li>
       <li><a href="#work">Case studies</a></li>
       <li><a href="#automations">Automations</a></li>
       <li><a href="#skills">AI skills</a></li>
@@ -176,7 +207,7 @@
     <h1>I build the systems and run the forums that connect operations and engineering.</h1>
     <p class="lede">Program manager with <strong>9+ years</strong> turning operational complexity into systems that scale, in <strong>US payroll compliance (HR-tech SaaS)</strong> and <strong>US healthcare revenue-cycle operations</strong>. I lead the Operations side of AI and automation programmes, and I build the intake, prioritisation and governance models that teams adopt.</p>
     <div class="cta">
-      <a class="btn primary" href="#work">See case studies</a>
+      <a class="btn primary" href="#featured">See latest project</a>
       <a class="btn" href="mailto:itsashcohle@gmail.com">itsashcohle@gmail.com</a>
       <a class="btn" href="https://www.linkedin.com/in/ashrith-s" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -193,6 +224,72 @@
     <div class="stat"><b>17</b><span>automations and AI skills I designed — 12 live, every one labelled with its real status</span></div>
   </div>
 </div>
+
+<!-- FEATURED -->
+<section id="featured" class="featured-wrap">
+  <div class="wrap">
+    <div class="feat">
+      <div class="feat-top">
+        <span class="feat-badge">Latest project · Nov 2026 · Delivered</span>
+        <h2>Rebuilding a broken finance dashboard into a traceable AI reporting pipeline</h2>
+        <p class="feat-lede">The team's customer-fines dashboard depended on a field that was being retired. My Director asked for the reporting back. I led the replacement: an AI skill that reads the requested charge or refund straight from each ticket, a canonical data source, and a live dashboard site. It went from requirements interview to accepted delivery in about 12 hours, across 8 tracked stages.</p>
+      </div>
+
+      <div class="flow" aria-label="Pipeline">
+        <div class="node"><b>Jira tickets</b><span>3,091 historical billing tickets</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>AI extraction skill</b><span>Deterministic, summary-first, guarded</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Canonical Sheet</b><span>Tickets · exceptions · run log</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Verified snapshot</b><span>Read back, hashed, coupled</span></div>
+        <div class="arrow">→</div>
+        <div class="node hl"><b>Live dashboard site</b><span>Net, refunds-only and gross views</span></div>
+      </div>
+      <div class="flow-sub">Refreshes every 6 hours · full reconciliation every Monday 09:00 IST · exceptions logged to the sheet and sent to me in one deduplicated DM</div>
+
+      <div class="feat-stats">
+        <div><b>3,091</b><span>historical tickets captured and reconciled</span></div>
+        <div><b>2,642</b><span>approved requested-amount records released</span></div>
+        <div><b>192</b><span>ambiguous records held back, not guessed</span></div>
+        <div><b>55</b><span>passing regression, policy and correction tests</span></div>
+      </div>
+
+      <div class="feat-grid">
+        <div>
+          <h3>What I did</h3>
+          <ul>
+            <li>Ran the requirements interview, wrote the charter and acceptance criteria, and split delivery into 8 Jira stages from scope check to handover.</li>
+            <li>Started with a 15-ticket pilot to prove the data-to-site path end to end, then scaled it to the full history.</li>
+            <li>Designed the reporting contract: charges positive, refunds negative, money grouped by ticket creation month in IST, only exact "Done" tickets counted, and reporter vs assignee attribution kept separate per widget.</li>
+            <li>Kept every historical contributor in the data, including people no longer on the current roster, and mapped 100 of 108 current team identities by exact account match, with no name guessing.</li>
+            <li>Owned validation and sign-off, and wrote the operating runbook for exception review, reruns, recovery and switching the schedules off.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Guardrails that made it trustworthy</h3>
+          <ul>
+            <li><b>Never guess money.</b> Unclear amount, currency, sign or scope means the record is held and visible, never set to zero.</li>
+            <li><b>Isolate failures.</b> One bad record gets its own retry; it never blocks the whole report.</li>
+            <li><b>Verify before advancing.</b> Progress moves forward only after the saved write is read back and matches.</li>
+            <li><b>Publish atomically.</b> Data, manifest and snapshot ship together; if publishing fails, the previous version stays live.</li>
+            <li><b>Report, don't overclaim.</b> Shows requested amounts, not collected money. Time savings weren't measured, so none are claimed.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What I learned</h3>
+          <ul>
+            <li>A missing ticket description wrongly hid clear amounts in the summary. I made the two sources alternatives, not joint requirements.</li>
+            <li>A stored retry list was too big for one spreadsheet cell, so I split it into six verified chunks.</li>
+            <li>When the API rate-limited recovery, I kept the unresolved retries visible instead of filling gaps.</li>
+            <li>Publishing, activating and accepting are three different things. I recorded each one separately.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feat-foot">Built with Rippling AI skills and workflows, Jira, Google Sheets and Rippling Sites. Figures come from the project's delivery record; ticket and customer details are withheld.</div>
+    </div>
+  </div>
+</section>
 
 <!-- CASE STUDIES -->
 <section id="work">
